@@ -1,7 +1,7 @@
 // Controller for the project page: read the slug, find the project,
 // hand it to the (pure) view, wire up page-specific interaction
-// (scroll-to-top buttons, ticker color on scroll, project-to-project
-// navigation).
+// (scroll-to-top buttons, the title moving with the scroll,
+// project-to-project navigation).
 
 // Contents
 //
@@ -10,7 +10,8 @@
 //
 // 2. Scrolling
 //    - listenForScrollTop()
-//    - trackScrollDirection()
+//    - trackScroll()
+//    - clampedScrollY()
 
 import { getProjectBySlug, getAdjacentProjects } from "../projects.js";
 import { renderProject } from "./render.js";
@@ -36,7 +37,7 @@ export function initProjectPage() {
   initProjectNav(adjacent);
 
   listenForScrollTop();
-  trackScrollDirection();
+  trackScroll();
 }
 
 // 2. Scrolling
@@ -48,18 +49,32 @@ function listenForScrollTop() {
   });
 }
 
-// One shared scroll listener for the page: marks <html> with
-// `scrolling-down` or `scrolling-up` so CSS can react — the ticker dims
-// while scrolling down, the mobile project bar shows while scrolling up.
-function trackScrollDirection() {
+// One shared scroll listener for the page. Sets `--title-hidden` on <html>:
+// how far the title's strip is pushed up under the logo, moved by each
+// scroll and kept between 0 and the strip's height. Marks <html> with
+// `scrolling-up` for the mobile project bar.
+function trackScroll() {
   const root = document.documentElement;
-  let lastScrollY = window.scrollY;
+  const ticker = document.querySelector('.project-ticker');
+  let lastScrollY = clampedScrollY();
+  let titleHidden = 0;
 
   window.addEventListener('scroll', () => {
-    const y = window.scrollY;
+    const y = clampedScrollY();
     if (y === lastScrollY) return;
-    root.classList.toggle('scrolling-down', y > lastScrollY);
-    root.classList.toggle('scrolling-up',   y < lastScrollY);
+
+    const headerOffset = parseFloat(getComputedStyle(root).getPropertyValue('--header-offset'));
+    const stripHeight = ticker.offsetHeight - headerOffset;
+    titleHidden = y === 0 ? 0 : Math.min(Math.max(titleHidden + y - lastScrollY, 0), stripHeight);
+
+    root.style.setProperty('--title-hidden', `${titleHidden}px`);
+    root.classList.toggle('scrolling-up', y < lastScrollY);
     lastScrollY = y;
   }, { passive: true });
+}
+
+// The scroll position without the bounce past either end on iOS
+function clampedScrollY() {
+  const maxY = document.documentElement.scrollHeight - window.innerHeight;
+  return Math.min(Math.max(window.scrollY, 0), maxY);
 }

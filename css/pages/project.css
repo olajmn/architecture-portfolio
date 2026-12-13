@@ -44,6 +44,10 @@ body {
     -webkit-backdrop-filter: var(--frosted-filter);
     backdrop-filter: var(--frosted-filter);
     text-align: center;
+    /* The title's strip moves with the scroll: the bar is cut from below by
+       --title-hidden, set by projectPage.js, and the title moves up by the
+       same amount, cut at its own top edge. */
+    clip-path: inset(0 0 var(--title-hidden, 0px) 0);
 }
 
 .project-ticker-btn {
@@ -56,17 +60,8 @@ body {
     color: var(--black); /* buttons default to blue in iOS Safari */
     cursor: pointer;
     padding: 0;
-    transition: color 0.3s ease;
-}
-
-/* Medium gray rather than --gray-hover: the title sits on the frosted
-   surface, where the lightest gray would vanish over images */
-.scrolling-down .project-ticker-btn {
-    color: var(--gray);
-}
-
-.scrolling-down .project-ticker-btn:hover {
-    color: var(--black);
+    transform: translateY(calc(-1 * var(--title-hidden, 0px)));
+    clip-path: inset(var(--title-hidden, 0px) 0 0 0);
 }
 
 /* 3. Intro */
