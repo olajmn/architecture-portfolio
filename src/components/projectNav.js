@@ -47,16 +47,22 @@ export function mobileBarHTML({ prev, next }) {
 }
 
 // Invitation to the next project at the bottom of the page: label, title
-// and a small, uncropped preview of its thumbnail. The image is
-// decorative — the link text already names the project.
-export function nextProjectHTML(next) {
+// and a small, uncropped preview of its thumbnail. Two invisible links
+// lie over it, split down the middle like the edge arrows: the left half
+// leads to the previous project, the right half to the next. The content
+// is hidden from screen readers; the links' labels name both projects.
+export function nextProjectHTML({ prev, next }) {
   const image = getThumbnailImage(next);
   return `
-    <a class="project-next" href="${projectUrl(next)}">
-      <span class="project-next-label">Next project</span>
-      <span class="project-next-title">${next.title} <span class="project-next-arrow" aria-hidden="true">→</span></span>
+    <div class="project-next">
+      <span class="project-next-label" aria-hidden="true">Next project</span>
+      <span class="project-next-title" aria-hidden="true">${next.title} <span class="project-next-arrow">→</span></span>
       <img class="project-next-img" src="${imageUrl(next, image)}" alt="" />
-    </a>`;
+      <a class="project-next-half project-next-half-prev" href="${projectUrl(prev)}"
+         aria-label="Previous project: ${prev.title}"></a>
+      <a class="project-next-half project-next-half-next" href="${projectUrl(next)}"
+         aria-label="Next project: ${next.title}"></a>
+    </div>`;
 }
 
 function edgeArrowHTML(project, direction, label) {

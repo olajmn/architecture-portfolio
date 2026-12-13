@@ -70,7 +70,7 @@ export function renderProject(project, adjacent) {
       </button>
     </div>
 
-    ${nextProjectHTML(adjacent.next)}
+    ${nextProjectHTML(adjacent)}
   `;
 }
 

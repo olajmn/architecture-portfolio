@@ -73,4 +73,5 @@ Everything else lives in `src/components/projectNav.js` and
 - **Touch devices**: a slim bar at the bottom naming the previous and next project,
   shown while scrolling up.
 - **Every device**: a "Next project" block at the bottom of the page, with a small
-  preview image.
+  preview image. On desktop it is split in two like the edges: the left half leads
+  to the previous project and shows the left chevron, the right half to the next.

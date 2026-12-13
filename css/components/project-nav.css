@@ -41,6 +41,12 @@
         opacity: 1;
     }
 
+    /* Each half of the "Next project" block (§ 2) shows the arrow on its side */
+    body:has(.project-next-half-prev:hover, .project-next-half-prev:focus-visible) .project-nav-prev,
+    body:has(.project-next-half-next:hover, .project-next-half-next:focus-visible) .project-nav-next {
+        opacity: 1;
+    }
+
     /* Just clicked through from the previous page: already in place, so
        no fade-in. Removing the class still fades out (base transition). */
     .project-nav.arrived {
@@ -114,13 +120,36 @@
    the next project at its own proportions (never cropped). */
 
 .project-next {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
     padding: 0 60px 120px;
-    text-decoration: none;
-    color: inherit;
+}
+
+/* Two invisible links over the whole block, split down the middle:
+   left to the previous project, right to the next */
+.project-next-half {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+}
+
+.project-next-half-prev { left: 0; }
+.project-next-half-next { right: 0; }
+
+/* Touch devices show no arrows to tell the halves apart, so the whole
+   block leads to the next project */
+@media (hover: none) {
+    .project-next-half-prev {
+        display: none;
+    }
+
+    .project-next-half-next {
+        width: 100%;
+    }
 }
 
 .project-next-label {
@@ -138,14 +167,14 @@
     color: var(--black);
 }
 
-/* Nudges right on hover, so the block reads as a link */
+/* Nudges right when the right half is hovered, which leads to the
+   project the title names */
 .project-next-arrow {
     display: inline-block;
     transition: transform 0.3s ease;
 }
 
-.project-next:hover .project-next-arrow,
-.project-next:focus-visible .project-next-arrow {
+.project-next:has(.project-next-half-next:hover, .project-next-half-next:focus-visible) .project-next-arrow {
     transform: translateX(4px);
 }
 
@@ -159,8 +188,7 @@
     transition: filter 0.7s ease;
 }
 
-.project-next:hover .project-next-img,
-.project-next:focus-visible .project-next-img {
+.project-next:has(.project-next-half:hover, .project-next-half:focus-visible) .project-next-img {
     filter: grayscale(0%);
 }
 
