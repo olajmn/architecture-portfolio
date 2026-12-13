@@ -49,10 +49,8 @@ function listenForScrollTop() {
   });
 }
 
-// One shared scroll listener for the page. Sets `--title-hidden` on <html>:
-// how far the title's strip is pushed up under the logo, moved by each
-// scroll and kept between 0 and the strip's height. Marks <html> with
-// `scrolling-up` for the mobile project bar.
+// One scroll listener: sets `--title-hidden` on <html> (0 to the strip's
+// height) and marks `scrolling-up` for the mobile project bar.
 function trackScroll() {
   const root = document.documentElement;
   const ticker = document.querySelector('.project-ticker');

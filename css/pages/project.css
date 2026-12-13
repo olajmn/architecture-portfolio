@@ -44,9 +44,8 @@ body {
     -webkit-backdrop-filter: var(--frosted-filter);
     backdrop-filter: var(--frosted-filter);
     text-align: center;
-    /* The title's strip moves with the scroll: the bar is cut from below by
-       --title-hidden, set by projectPage.js, and the title moves up by the
-       same amount, cut at its own top edge. */
+    /* Cut from below by --title-hidden (set by projectPage.js); the title
+       moves up by the same amount. */
     clip-path: inset(0 0 var(--title-hidden, 0px) 0);
 }
 
