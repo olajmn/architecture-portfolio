@@ -69,7 +69,9 @@ Everything else lives in `src/components/projectNav.js` and
 - **Desktop** (devices that can hover): large chevrons at the left and right screen
   edges, hidden until the mouse reaches that edge. They flash once on the first
   project page of a session so visitors learn they are there. The ← / → keys do
-  the same.
+  the same. The large image at the top is split down the middle across the full
+  page width: the left half shows the left chevron and leads to the previous
+  project, the right half the right chevron and the next.
 - **Touch devices**: a slim bar at the bottom naming the previous and next project,
   shown while scrolling up.
 - **Every device**: a "Next project" block at the bottom of the page, with a small

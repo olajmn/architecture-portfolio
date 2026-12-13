@@ -1,10 +1,11 @@
-/* Project-to-project navigation: edge arrows, the "Next project" block and the touch bar; projectNav.js builds the markup. */
+/* Project-to-project navigation: edge arrows, the previous/next halves, the "Next project" block and the touch bar; projectNav.js builds the markup. */
 
 /* Contents
  *
  * 1. Edge Arrows
- * 2. Next Project
- * 3. Project Bar
+ * 2. Halves
+ * 3. Next Project
+ * 4. Project Bar
  */
 
 /* 1. Edge Arrows */
@@ -41,9 +42,9 @@
         opacity: 1;
     }
 
-    /* Each half of the "Next project" block (§ 2) shows the arrow on its side */
-    body:has(.project-next-half-prev:hover, .project-next-half-prev:focus-visible) .project-nav-prev,
-    body:has(.project-next-half-next:hover, .project-next-half-next:focus-visible) .project-nav-next {
+    /* Each half (§ 2) shows the arrow on its side */
+    body:has(.project-half-prev:hover, .project-half-prev:focus-visible) .project-nav-prev,
+    body:has(.project-half-next:hover, .project-half-next:focus-visible) .project-nav-next {
         opacity: 1;
     }
 
@@ -113,7 +114,31 @@
     }
 }
 
-/* 2. Next Project */
+/* 2. Halves */
+
+/* Two invisible links over the whole of the element they are in, which
+   is positioned: left half to the previous project, right half to the
+   next. In the "Next project" block (§ 3) and over the cover image. */
+
+.project-half {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+}
+
+.project-half-prev { left: 0; }
+.project-half-next { right: 0; }
+
+/* Touch devices show no arrows to tell the halves apart, and #2 rules
+   out tap zones: the cover is a plain image */
+@media (hover: none) {
+    .img-cover .project-half {
+        display: none;
+    }
+}
+
+/* 3. Next Project */
 
 /* Invitation at the very end of the page, below "Top". Label and title
    in the same quiet style as the "Top" button, with a small preview of
@@ -128,26 +153,13 @@
     padding: 0 60px 120px;
 }
 
-/* Two invisible links over the whole block, split down the middle:
-   left to the previous project, right to the next */
-.project-next-half {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 50%;
-}
-
-.project-next-half-prev { left: 0; }
-.project-next-half-next { right: 0; }
-
-/* Touch devices show no arrows to tell the halves apart, so the whole
-   block leads to the next project */
+/* On touch devices the whole block leads to the next project */
 @media (hover: none) {
-    .project-next-half-prev {
+    .project-next .project-half-prev {
         display: none;
     }
 
-    .project-next-half-next {
+    .project-next .project-half-next {
         width: 100%;
     }
 }
@@ -174,7 +186,7 @@
     transition: transform 0.3s ease;
 }
 
-.project-next:has(.project-next-half-next:hover, .project-next-half-next:focus-visible) .project-next-arrow {
+.project-next:has(.project-half-next:hover, .project-half-next:focus-visible) .project-next-arrow {
     transform: translateX(4px);
 }
 
@@ -188,7 +200,7 @@
     transition: filter 0.7s ease;
 }
 
-.project-next:has(.project-next-half:hover, .project-next-half:focus-visible) .project-next-img {
+.project-next:has(.project-half:hover, .project-half:focus-visible) .project-next-img {
     filter: grayscale(0%);
 }
 
@@ -202,7 +214,7 @@
     }
 }
 
-/* 3. Project Bar */
+/* 4. Project Bar */
 
 /* Prev/next by name, for touch devices. Hidden below the screen; slides
    up while scrolling up (`scrolling-up` on <html>, set by projectPage.js). */

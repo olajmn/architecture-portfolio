@@ -12,6 +12,7 @@
 //    - mobileBarHTML()
 //    - nextProjectHTML()
 //    - edgeArrowHTML()
+//    - halvesHTML()
 //
 // 2. Behaviour
 //    - initProjectNav()
@@ -47,10 +48,9 @@ export function mobileBarHTML({ prev, next }) {
 }
 
 // Invitation to the next project at the bottom of the page: label, title
-// and a small, uncropped preview of its thumbnail. Two invisible links
-// lie over it, split down the middle like the edge arrows: the left half
-// leads to the previous project, the right half to the next. The content
-// is hidden from screen readers; the links' labels name both projects.
+// and a small, uncropped preview of its thumbnail, with the halves over
+// it. The content is hidden from screen readers; the halves' labels name
+// both projects.
 export function nextProjectHTML({ prev, next }) {
   const image = getThumbnailImage(next);
   return `
@@ -58,10 +58,7 @@ export function nextProjectHTML({ prev, next }) {
       <span class="project-next-label" aria-hidden="true">Next project</span>
       <span class="project-next-title" aria-hidden="true">${next.title} <span class="project-next-arrow">→</span></span>
       <img class="project-next-img" src="${imageUrl(next, image)}" alt="" />
-      <a class="project-next-half project-next-half-prev" href="${projectUrl(prev)}"
-         aria-label="Previous project: ${prev.title}"></a>
-      <a class="project-next-half project-next-half-next" href="${projectUrl(next)}"
-         aria-label="Next project: ${next.title}"></a>
+      ${halvesHTML({ prev, next })}
     </div>`;
 }
 
@@ -71,6 +68,18 @@ function edgeArrowHTML(project, direction, label) {
        aria-label="${label} project: ${project.title}">
       ${CHEVRON_SVG}
     </a>`;
+}
+
+// Two invisible links over the element they are placed in, split down the
+// middle like the edge arrows: the left half leads to the previous
+// project, the right half to the next. Used by the "Next project" block
+// and the cover image.
+export function halvesHTML({ prev, next }) {
+  return `
+    <a class="project-half project-half-prev" href="${projectUrl(prev)}"
+       aria-label="Previous project: ${prev.title}"></a>
+    <a class="project-half project-half-next" href="${projectUrl(next)}"
+       aria-label="Next project: ${next.title}"></a>`;
 }
 
 // 2. Behaviour

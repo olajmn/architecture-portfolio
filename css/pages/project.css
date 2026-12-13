@@ -125,6 +125,15 @@ body {
     padding: 0 60px 180px;
 }
 
+/* The cover image's box ends at the image, so the previous/next halves
+   over it (project-nav.css) cover the image's height and not the gap.
+   The gap is a margin instead, of the same size. */
+.img-cover {
+    position: relative;
+    padding-bottom: 0;
+    margin-bottom: 180px;
+}
+
 .img-large img  { width: 80%; }
 .img-medium img { width: 55%; }
 .img-small img  { width: 40%; }
@@ -172,6 +181,11 @@ body {
 
     .img-large, .img-medium, .img-small {
         padding: 0 24px 60px;
+    }
+
+    .img-cover {
+        padding-bottom: 0;
+        margin-bottom: 60px;
     }
 
     .img-large img, .img-medium img, .img-small img {

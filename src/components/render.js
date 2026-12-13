@@ -10,7 +10,7 @@
 //    - imageClass()
 
 import { getGalleryImages, getCoverImage, imageUrl } from "../projects.js";
-import { edgeArrowsHTML, mobileBarHTML, nextProjectHTML } from "./projectNav.js";
+import { edgeArrowsHTML, halvesHTML, mobileBarHTML, nextProjectHTML } from "./projectNav.js";
 
 // 1. Project Page
 
@@ -52,8 +52,9 @@ export function renderProject(project, adjacent) {
     ${edgeArrowsHTML(adjacent)}
     ${mobileBarHTML(adjacent)}
 
-    <div class="img-large">
+    <div class="img-large img-cover">
       <img src="${imageUrl(project, hero)}" alt="${hero.alt}">
+      ${halvesHTML(adjacent)}
     </div>
 
     <div class="project-intro-block">
